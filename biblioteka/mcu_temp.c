@@ -6,7 +6,8 @@
  * rozdzielczość 12 bitów (domyślna).
  */
 
-/* ---- main.c, sekcja USER CODE BEGIN 0 ---- */
+/* ---- main.c, sekcja USER CODE BEGIN 0 (przed funkcją main(), więc zadania
+ * na końcu pliku mogą wywołać funkcję bez dodatkowej deklaracji) ---- */
 int16_t MCU_Temp(void)
 {
   static uint8_t kalibracja = 0;
@@ -28,6 +29,3 @@ int16_t MCU_Temp(void)
   return (int16_t)__HAL_ADC_CALC_TEMPERATURE(3300, odczyt, ADC_RESOLUTION_12B);
 }
 
-/* ---- main.h, sekcja USER CODE BEGIN EFP ----
- * deklaracja – potrzebna, gdy funkcję wywołują zadania w app_freertos.c */
-int16_t MCU_Temp(void);

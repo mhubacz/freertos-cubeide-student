@@ -9,16 +9,13 @@
 #include <stdio.h>    /* snprintf */
 #include <string.h>   /* strlen   */
 
-/* ---- main.c, sekcja USER CODE BEGIN 0 ---- */
+/* ---- main.c, sekcja USER CODE BEGIN 0 (przed funkcją main(), więc zadania
+ * na końcu pliku mogą wywołać funkcję bez dodatkowej deklaracji) ---- */
 void UART_Send(const char *text)
 {
   /* Wysyła strlen(text) bajtów; czeka najwyżej 100 ms na koniec transmisji. */
   HAL_UART_Transmit(&hlpuart1, (const uint8_t *)text, (uint16_t)strlen(text), 100);
 }
-
-/* ---- main.h, sekcja USER CODE BEGIN EFP ----
- * deklaracja – potrzebna, gdy funkcję wywołują zadania w app_freertos.c */
-void UART_Send(const char *text);
 
 /* ---- przykład użycia (pętla główna albo zadanie FreeRTOS) ---- */
 char buf[48];
