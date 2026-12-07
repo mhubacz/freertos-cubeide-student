@@ -1,4 +1,4 @@
-/* Funkcja UART_Send – wysyłanie tekstu na terminal (instrukcja 1/3, zadanie 10).
+/* Funkcja UART_Send – wysyłanie tekstu na terminal (instrukcja 1/3, zadanie 9).
  * Wykorzystywana w instrukcjach 2/3 i 3/3. Fragmenty wpisz w podane sekcje USER CODE.
  *
  * Port: LPUART1 (uchwyt hlpuart1), piny PA2/PA3 – wirtualny port COM programatora ST-LINK,

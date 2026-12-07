@@ -1,4 +1,4 @@
-/* Funkcja MCU_Temp – temperatura mikrokontrolera (instrukcja 1/3, zadanie 8).
+/* Funkcja MCU_Temp – temperatura mikrokontrolera (instrukcja 1/3, zadanie 7).
  * Wykorzystywana w instrukcji 3/3 (zadanie 5). Fragmenty wpisz w podane sekcje USER CODE.
  *
  * Konfiguracja STM32CubeMX: ADC1 – Temperature Sensor Channel,
