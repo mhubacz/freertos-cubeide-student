@@ -383,8 +383,6 @@ html[data-theme="dark"] .hnav a,html[data-theme="dark"] .seg a{color:var(--muted
 html[data-theme="dark"] .hnav a.active,html[data-theme="dark"] .hnav a:hover,html[data-theme="dark"] .seg a:hover,html[data-theme="dark"] .brand{color:var(--ink)}
 html[data-theme="dark"] .seg a[aria-current="page"]{color:#0F141B}
 
-/* jak w VS Code bez analizy semantycznej: zmienne i stałe w kolorze zwykłego tekstu */
-.tk-va,.tk-co,.cmd pre .tk-va,.cmd pre .tk-co{color:inherit}
 
 /* ---- porządek typografii ---- */
 :root{--display:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -402,6 +400,46 @@ code{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 p,.ttext ul.plain,.lab-body ul.plain,.dosp,.obs{max-width:none}
 .layout{max-width:1000px}
 .tablewrap{margin-top:12px}
+
+/* ================================================================
+   Motywy VS Code: Default Light Modern / Default Dark Modern,
+   kolory kodu C/C++ (Light+/Dark+ z kolorowaniem semantycznym)
+   ================================================================ */
+html[data-theme="light"],html:not([data-theme]){
+  --paper:#F8F8F8; --surface:#FFFFFF; --ink:#1F1F1F; --muted:#3B3B3B; --faint:#767676;
+  --line:#E5E5E5; --graphite:#616161; --rtos:#005FB8; --topbar:rgba(248,248,248,.92);
+  --on-ink:#FFFFFF; --link:#005FB8; --warn:#BF8803; --warn-bg:#FFF8E1;
+  --code-bg:#FFFFFF; --code-ink:#1F1F1F; --code-line:#E5E5E5; --code-faint:#6E7681;
+  --chip-bg:#F3F3F3; --chip-line:#E5E5E5;
+  --tk-kw:#0000FF; --tk-ty:#267F99; --tk-fn:#795E26; --tk-co:#0070C1; --tk-va:#001080;
+  --tk-st:#A31515; --tk-nu:#098658; --tk-cm:#008000; --tk-pp:#AF00DB; --tk-tx:#1F1F1F;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --paper:#181818; --surface:#1F1F1F; --ink:#CCCCCC; --muted:#B5B5B5; --faint:#8B8B8B;
+  --line:#2B2B2B; --graphite:#9D9D9D; --rtos:#0078D4; --topbar:rgba(24,24,24,.92);
+  --on-ink:#181818; --link:#4DAAFC; --warn:#CCA700; --warn-bg:#2B2614;
+  --code-bg:#1F1F1F; --code-ink:#CCCCCC; --code-line:#2B2B2B; --code-faint:#8B8B8B;
+  --chip-bg:#2B2B2B; --chip-line:#3C3C3C;
+  --tk-kw:#569CD6; --tk-ty:#4EC9B0; --tk-fn:#DCDCAA; --tk-co:#4FC1FF; --tk-va:#9CDCFE;
+  --tk-st:#CE9178; --tk-nu:#B5CEA8; --tk-cm:#6A9955; --tk-pp:#C586C0; --tk-tx:#CCCCCC;
+  color-scheme:dark;
+}
+a,html[data-theme="dark"] a{color:var(--link)}
+.hnav a,.seg a,html[data-theme="dark"] .hnav a,html[data-theme="dark"] .seg a,.brand,html[data-theme="dark"] .brand{color:var(--muted)}
+.brand{color:var(--ink)!important}
+.hnav a.active,.hnav a:hover{color:var(--ink)!important}
+.seg a[aria-current="page"],html[data-theme="dark"] .seg a[aria-current="page"]{background:var(--rtos);color:#fff}
+/* bloki kodu w kolorach bieżącego motywu (jak edytor VS Code) */
+.cmd pre{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--code-line)}
+.cmd pre .tk-kw{color:var(--tk-kw)}.cmd pre .tk-ty{color:var(--tk-ty)}.cmd pre .tk-fn{color:var(--tk-fn)}.cmd pre .tk-co{color:var(--tk-co)}.cmd pre .tk-va{color:var(--tk-va)}
+.cmd pre .tk-st{color:var(--tk-st)}.cmd pre .tk-nu{color:var(--tk-nu)}.cmd pre .tk-cm{color:var(--tk-cm)}.cmd pre .tk-pp{color:var(--tk-pp)}
+/* ramka „Do sprawozdania” – kolory ostrzeżenia z VS Code */
+.dosp{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.dosp-tag,html[data-theme="dark"] .dosp-tag{color:var(--warn)}
+.cmd .btn{background:var(--surface);border-color:var(--line);color:var(--muted)}
+.cmd .btn:hover{color:var(--ink);border-color:var(--graphite)}
+.cmd .btn.done{background:var(--rtos);color:#fff}
 
 </style>
 </head>
