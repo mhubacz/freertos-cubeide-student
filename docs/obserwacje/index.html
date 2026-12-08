@@ -992,7 +992,7 @@ section.view{min-height:calc(100vh - 220px)}
   var views = Array.prototype.slice.call(document.querySelectorAll('main > section.view'));
   var dlg = document.getElementById('sprawozdanie');
   var order = links.map(function (a) { return a.getAttribute('href').slice(1); })
-    .filter(function (id) { var e = document.getElementById(id); return e && e.classList.contains('view'); });
+    .filter(function (id) { var e = document.getElementById(id); return e && e.classList.contains('view') && e.querySelector('.lab'); });
   var current = 'start';
   function label(id) {
     var a = links.filter(function (l) { return l.getAttribute('href') === '#' + id; })[0];
