@@ -475,6 +475,23 @@ section.view{min-height:calc(100vh - 220px)}
 .assign a.a:hover{border-color:var(--rtos);transform:translateY(-1px);text-decoration:none}
 .action.primary{background:var(--rtos);color:#fff;border-color:var(--rtos)}
 
+/* ---- strona Start: jedna kolumna, równe krawędzie ---- */
+#start .pager{display:none}
+.hero{padding-top:8px}
+.hero h1{font-size:clamp(30px,4vw,40px);margin:0 0 14px}
+.hero p.lead{max-width:none;font-size:17px;margin:0 0 20px}
+.hero .callout.wersja{max-width:none;margin:0 0 22px}
+.assign{grid-template-columns:repeat(3,1fr);gap:14px;max-width:none}
+@media(max-width:760px){.assign{grid-template-columns:1fr}}
+.assign a.a{display:flex;flex-direction:column;gap:8px;border-left-width:1px;border-top:3px solid var(--rtos);border-radius:var(--radius);padding:16px 18px 14px}
+.assign .a-num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--rtos)}
+.assign .a b{font-size:16px;line-height:1.35}
+.assign .a-cel{font-size:13.5px;color:var(--muted);line-height:1.5;flex:1}
+.assign .a-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+.assign .a-go{font-size:13px;font-weight:600;color:var(--rtos)}
+.assign .a .eng{font-size:12px}
+.assign a.a{border:1px solid var(--line);box-shadow:inset 0 3px 0 var(--rtos)}
+
 </style>
 </head>
 <body>
@@ -506,9 +523,9 @@ section.view{min-height:calc(100vh - 220px)}
       <p class="lead">Projekty przygotowujesz w STM32CubeIDE i uruchamiasz na płytce NUCLEO-G491RE. Pod każdym zadaniem wpisujesz kod albo odpowiedź, a na koniec zapisujesz z nich sprawozdanie w PDF.</p>
       <div class="callout wersja">Wersja z obserwacją pracy systemu: zadania wersji podstawowej i dodatkowe polecenia w ramkach <b>Obserwacja pracy systemu</b> – instrukcja 2/3: zadania 5, 6, 7, 8; instrukcja 3/3: zadania 1, 2, 4, 5. Instrukcja 1/3 jest taka sama jak w wersji podstawowej. Odpowiedzi zapisują się osobno dla każdej wersji.</div>
       <div class="assign">
-        <a class="a" href="#l1" style="--e:var(--rtos)"><b>STM32CubeIDE i peryferia mikrokontrolera</b><span class="eng">HAL, bez systemu</span><br><small>Instrukcja 1/3</small></a>
-        <a class="a" href="#l2" style="--e:var(--rtos)"><b>Zadania, priorytety i funkcje hook</b><span class="eng">FreeRTOS · 4 obserwacje</span><br><small>Instrukcja 2/3</small></a>
-        <a class="a" href="#l3" style="--e:var(--rtos)"><b>Semafory, mutexy i stacja pomiarowa</b><span class="eng">FreeRTOS · 4 obserwacje</span><br><small>Instrukcja 3/3</small></a>
+        <a class="a" href="#l1" style="--e:var(--rtos)"><span class="a-num">1/3</span><b>STM32CubeIDE i peryferia mikrokontrolera</b><span class="a-cel">Wyjścia i wejścia cyfrowe, debugowanie, przerwania, przetwornik ADC, PWM i port szeregowy – jeszcze bez systemu operacyjnego.</span><span class="a-foot"><span class="eng">HAL, bez systemu</span><span class="a-go">Otwórz →</span></span></a>
+        <a class="a" href="#l2" style="--e:var(--rtos)"><span class="a-num">2/3</span><b>Zadania, priorytety i funkcje hook</b><span class="a-cel">Zadania FreeRTOS, osDelay a HAL_Delay, częstotliwość tików systemu, priorytety, funkcje hook i programowe PWM.</span><span class="a-foot"><span class="eng">FreeRTOS · 4 obserwacje</span><span class="a-go">Otwórz →</span></span></a>
+        <a class="a" href="#l3" style="--e:var(--rtos)"><span class="a-num">3/3</span><b>Semafory, mutexy i stacja pomiarowa</b><span class="a-cel">Synchronizacja przerwania z zadaniem, ochrona wspólnego zasobu, priorytety, producent i konsument, a na koniec program łączący zadania, semafory i mutexy.</span><span class="a-foot"><span class="eng">FreeRTOS · 4 obserwacje</span><span class="a-go">Otwórz →</span></span></a>
       </div>
     </section>
 
