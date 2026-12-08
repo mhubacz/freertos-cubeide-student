@@ -190,7 +190,7 @@ document.documentElement.setAttribute('data-theme',t);})();
   #report pre.r-a{margin:0;background:#f3f4f6;border:1px solid #dcdfe4;border-radius:6px;padding:9px 12px;font-family:var(--mono);font-size:12.4px;white-space:pre-wrap;word-break:break-word}
   #report .r-empty{color:#999;font-style:italic;font-size:14px}
   @media print{
-    .topbar,.layout,.foot,.fab{display:none!important}
+    .topbar,.layout,.foot,.fab,dialog{display:none!important}
     #report{display:block!important;color:#111;font-family:var(--sans);max-width:820px;margin:0 auto;padding:6px}
     body{background:#fff}
     @page{margin:16mm}
@@ -453,6 +453,28 @@ a,html[data-theme="dark"] a{color:var(--link)}
 .fn-ard code{font-size:.92em}
 .fn-zad{font-size:12px;font-weight:600;color:var(--rtos);background:color-mix(in srgb,var(--rtos) 10%,transparent);border-radius:999px;padding:2px 9px;white-space:nowrap;margin-top:1px}
 
+/* ---- widoki i okno sprawozdania ---- */
+section.view[hidden]{display:none!important}
+section.view{min-height:calc(100vh - 220px)}
+.view .lab-head{cursor:default}
+.view .lab-head .chev{display:none}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0 0}
+.pager a{display:block;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:12px 16px;color:var(--ink);font-weight:600;text-decoration:none}
+.pager a:hover{border-color:var(--rtos);text-decoration:none}
+.pager a small{display:block;font-size:12px;font-weight:500;color:var(--faint);margin-bottom:2px}
+.pager a.next{text-align:right}
+.dlg{width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:26px 28px 22px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.dlg::backdrop{background:rgba(10,12,16,.55);backdrop-filter:blur(2px)}
+.dlg .sec-title{margin-top:2px}
+.dlg-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.dlg-x:hover{color:var(--ink);border-color:var(--graphite)}
+.dlg .report-form{margin-top:14px}
+@media print{dialog,.pager{display:none!important}}
+
+.assign a.a{color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.assign a.a:hover{border-color:var(--rtos);transform:translateY(-1px);text-decoration:none}
+.action.primary{background:var(--rtos);color:#fff;border-color:var(--rtos)}
+
 </style>
 </head>
 <body>
@@ -478,20 +500,20 @@ a,html[data-theme="dark"] a{color:var(--link)}
 
 <div class="layout">
   <main>
-    <section id="start" class="hero">
+    <section id="start" class="hero view">
       <p class="kicker">FreeRTOS na STM32 · STM32CubeIDE · trzy laboratoria</p>
       <h1>Systemy operacyjne<br>w automatyce</h1>
       <p class="lead">Projekty przygotowujesz w STM32CubeIDE i uruchamiasz na płytce NUCLEO-G491RE. Pod każdym zadaniem wpisujesz kod albo odpowiedź, a na koniec zapisujesz z nich sprawozdanie w PDF.</p>
       <div class="callout wersja">Wersja podstawowa zawiera zadania z instrukcji FreeRTOS 1/3–3/3. Wersja <b>z obserwacją pracy systemu</b> ma te same zadania oraz dodatkowe polecenia, które pokazują pracę planisty: stany zadań, czas bezczynności procesora, zajętość stosu i wartość semafora.</div>
       <div class="assign">
-        <div class="a" style="--e:var(--rtos)"><b>STM32CubeIDE i peryferia mikrokontrolera</b><span class="eng">HAL, bez systemu</span><br><small>Instrukcja 1/3</small></div>
-        <div class="a" style="--e:var(--rtos)"><b>Zadania, priorytety i funkcje hook</b><span class="eng">FreeRTOS</span><br><small>Instrukcja 2/3</small></div>
-        <div class="a" style="--e:var(--rtos)"><b>Semafory, mutexy i stacja pomiarowa</b><span class="eng">FreeRTOS</span><br><small>Instrukcja 3/3</small></div>
+        <a class="a" href="#l1" style="--e:var(--rtos)"><b>STM32CubeIDE i peryferia mikrokontrolera</b><span class="eng">HAL, bez systemu</span><br><small>Instrukcja 1/3</small></a>
+        <a class="a" href="#l2" style="--e:var(--rtos)"><b>Zadania, priorytety i funkcje hook</b><span class="eng">FreeRTOS</span><br><small>Instrukcja 2/3</small></a>
+        <a class="a" href="#l3" style="--e:var(--rtos)"><b>Semafory, mutexy i stacja pomiarowa</b><span class="eng">FreeRTOS</span><br><small>Instrukcja 3/3</small></a>
       </div>
     </section>
 
 
-    <section id="kod">
+    <section id="kod" class="view">
       <h2 class="eyebrow">Materiały</h2>
       <div class="sec-title">Kod pomocniczy</div>
       <p class="tp">Gotowy kod, z którego korzystają instrukcje 2/3 i 3/3 – nie trzeba mieć go z poprzednich zajęć. Każdy plik zawiera fragmenty do wpisania w podane sekcje <code><span class="tk-ty">USER</span> <span class="tk-co">CODE</span></code> pliku <code>main.c</code> – w nim jest też cały kod zadań FreeRTOS.</p>
@@ -555,7 +577,7 @@ a,html[data-theme="dark"] a{color:var(--link)}
 
     </section>
 
-<section id="l1">
+<section id="l1" class="view">
 <div class="lab open" data-lab="1">
 <div class="lab-head" data-toggle><span class="lab-no">1/3</span><span class="lab-title"><span class="t">STM32CubeIDE i peryferia mikrokontrolera</span><small>Wyjścia i wejścia cyfrowe, debugowanie, przerwania, przetwornik ADC, PWM i port szeregowy – jeszcze bez systemu operacyjnego.</small></span><span class="lab-eng">HAL, bez systemu</span><span class="lab-prog" data-prog></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
 <div class="lab-body">
@@ -588,9 +610,9 @@ a,html[data-theme="dark"] a{color:var(--link)}
 </ol>
 <h4>Funkcje</h4><div class="cheat one"><div class="cbox"><h4>GPIO i czas (HAL)</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_GPIO_WritePin</span> (<span class="tk-ty">GPIO_TypeDef</span> * <span class="tk-va">GPIOx</span>, <span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>, <span class="tk-ty">GPIO_PinState</span> <span class="tk-va">PinState</span>)</code><div class="fn-desc">Ustawia stan pinu: <code>GPIO_PIN_SET</code> – wysoki, <code>GPIO_PIN_RESET</code> – niski, np. <code><span class="tk-fn">HAL_GPIO_WritePin</span>(<span class="tk-va">LD2_GPIO_Port</span>, <span class="tk-va">LD2_Pin</span>, <span class="tk-co">GPIO_PIN_SET</span>)</code> zapala LD2</div><span class="fn-ard">Arduino: <code><span class="tk-fn">digitalWrite</span>()</code></span></div><span class="fn-zad">zad. 2, 6</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_GPIO_TogglePin</span> (<span class="tk-ty">GPIO_TypeDef</span> * <span class="tk-va">GPIOx</span>, <span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>)</code><div class="fn-desc">Zmienia stan pinu na przeciwny</div></div><span class="fn-zad">zad. 3</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">GPIO_PinState</span> <span class="tk-fn">HAL_GPIO_ReadPin</span> (<span class="tk-ty">GPIO_TypeDef</span> * <span class="tk-va">GPIOx</span>, <span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>)</code><div class="fn-desc">Zwraca stan pinu: <code>GPIO_PIN_SET</code> albo <code>GPIO_PIN_RESET</code></div><span class="fn-ard">Arduino: <code><span class="tk-fn">digitalRead</span>()</code></span></div><span class="fn-zad">zad. 3–6</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_Delay</span> (<span class="tk-ty">uint32_t</span> <span class="tk-va">Delay</span>)</code><div class="fn-desc">Czeka podaną liczbę milisekund</div><span class="fn-ard">Arduino: <code><span class="tk-fn">delay</span>()</code></span></div><span class="fn-zad">zad. 2, 3</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">uint32_t</span> <span class="tk-fn">HAL_GetTick</span> (<span class="tk-ty">void</span>)</code><div class="fn-desc">Czas od uruchomienia programu w ms – do odmierzania czasu bez zatrzymywania programu</div><span class="fn-ard">Arduino: <code><span class="tk-fn">millis</span>()</code></span></div><span class="fn-zad">zad. 5, 9</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_GPIO_EXTI_Callback</span> (<span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>)</code><div class="fn-desc">Funkcję tę piszesz sam (pełna definicja – zad. 6) – HAL wywołuje ją w przerwaniu od pinu EXTI, <code>GPIO_Pin</code> mówi, który pin je zgłosił</div><span class="fn-ard">Arduino: funkcja podana w <code><span class="tk-fn">attachInterrupt</span>()</code></span></div><span class="fn-zad">zad. 6</span></div></div><div class="cbox"><h4>Przetwornik ADC (HAL)</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">HAL_StatusTypeDef</span> <span class="tk-fn">HAL_ADCEx_Calibration_Start</span> (<span class="tk-ty">ADC_HandleTypeDef</span> * <span class="tk-va">hadc</span>, <span class="tk-ty">uint32_t</span> <span class="tk-va">SingleDiff</span>)</code><div class="fn-desc">Kalibracja przetwornika – raz, przed pierwszym pomiarem: <code><span class="tk-fn">HAL_ADCEx_Calibration_Start</span>(&amp;<span class="tk-va">hadc1</span>, <span class="tk-co">ADC_SINGLE_ENDED</span>)</code></div></div><span class="fn-zad">zad. 7</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">HAL_StatusTypeDef</span> <span class="tk-fn">HAL_ADC_Start</span> (<span class="tk-ty">ADC_HandleTypeDef</span> * <span class="tk-va">hadc</span>)</code><div class="fn-desc">Rozpoczyna pomiar</div></div><span class="fn-zad">zad. 7</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">HAL_StatusTypeDef</span> <span class="tk-fn">HAL_ADC_PollForConversion</span> (<span class="tk-ty">ADC_HandleTypeDef</span> * <span class="tk-va">hadc</span>, <span class="tk-ty">uint32_t</span> <span class="tk-va">Timeout</span>)</code><div class="fn-desc">Czeka na koniec pomiaru najwyżej <code>Timeout</code> ms; zwraca <code>HAL_OK</code>, gdy wynik jest gotowy</div></div><span class="fn-zad">zad. 7</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">uint32_t</span> <span class="tk-fn">HAL_ADC_GetValue</span> (<span class="tk-ty">ADC_HandleTypeDef</span> * <span class="tk-va">hadc</span>)</code><div class="fn-desc">Wynik pomiaru – liczba od 0 do wartości największej dla ustawionej rozdzielczości; trzy funkcje razem to odpowiednik <code><span class="tk-fn">analogRead</span>()</code></div></div><span class="fn-zad">zad. 7</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-fn">__HAL_ADC_CALC_TEMPERATURE</span> (<span class="tk-co">__VREFANALOG_VOLTAGE__</span>, <span class="tk-co">__TEMPSENSOR_ADC_DATA__</span>, <span class="tk-co">__ADC_RESOLUTION__</span>)</code><div class="fn-desc">Przelicza wynik pomiaru czujnika temperatury na °C: <code><span class="tk-fn">__HAL_ADC_CALC_TEMPERATURE</span>(<span class="tk-nu">3300</span>, <span class="tk-va">odczyt</span>, <span class="tk-co">ADC_RESOLUTION_12B</span>)</code></div></div><span class="fn-zad">zad. 7</span></div></div><div class="cbox"><h4>Licznik TIM – PWM (HAL)</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">HAL_StatusTypeDef</span> <span class="tk-fn">HAL_TIM_PWM_Start</span> (<span class="tk-ty">TIM_HandleTypeDef</span> * <span class="tk-va">htim</span>, <span class="tk-ty">uint32_t</span> <span class="tk-va">Channel</span>)</code><div class="fn-desc">Uruchamia sygnał PWM na kanale licznika: <code><span class="tk-fn">HAL_TIM_PWM_Start</span>(&amp;<span class="tk-va">htim2</span>, <span class="tk-co">TIM_CHANNEL_1</span>)</code></div></div><span class="fn-zad">zad. 8</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-fn">__HAL_TIM_SET_COMPARE</span> (<span class="tk-co">__HANDLE__</span>, <span class="tk-co">__CHANNEL__</span>, <span class="tk-co">__COMPARE__</span>)</code><div class="fn-desc">Ustawia wartość porównania, czyli wypełnienie = wartość / (Counter Period + 1); razem odpowiednik <code><span class="tk-fn">analogWrite</span>()</code></div></div><span class="fn-zad">zad. 8</span></div></div><div class="cbox"><h4>Port szeregowy (HAL) i tekst (C)</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">HAL_StatusTypeDef</span> <span class="tk-fn">HAL_UART_Transmit</span> (<span class="tk-ty">UART_HandleTypeDef</span> * <span class="tk-va">huart</span>, <span class="tk-kw">const</span> <span class="tk-ty">uint8_t</span> * <span class="tk-va">pData</span>, <span class="tk-ty">uint16_t</span> <span class="tk-va">Size</span>, <span class="tk-ty">uint32_t</span> <span class="tk-va">Timeout</span>)</code><div class="fn-desc">Wysyła <code>Size</code> bajtów z bufora <code>pData</code>, czeka najwyżej <code>Timeout</code> ms: <code><span class="tk-fn">HAL_UART_Transmit</span>(&amp;<span class="tk-va">hlpuart1</span>, (<span class="tk-ty">uint8_t</span> *)<span class="tk-va">text</span>, <span class="tk-fn">strlen</span>(<span class="tk-va">text</span>), <span class="tk-nu">100</span>)</code></div></div><span class="fn-zad">zad. 9</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">int</span> <span class="tk-fn">snprintf</span> (<span class="tk-ty">char</span> * <span class="tk-va">buf</span>, <span class="tk-ty">size_t</span> <span class="tk-va">n</span>, <span class="tk-kw">const</span> <span class="tk-ty">char</span> * <span class="tk-va">format</span>, …)</code><div class="fn-desc">Tworzy tekst w buforze jak <code>printf</code>, np. <code><span class="tk-fn">snprintf</span>(<span class="tk-va">buf</span>, <span class="tk-kw">sizeof</span> <span class="tk-va">buf</span>, <span class="tk-st">"Temperatura MCU: %d C\r\n"</span>, <span class="tk-va">t</span>)</code>; <code><span class="tk-pp">#include &lt;stdio.h&gt;</span></code></div></div><span class="fn-zad">zad. 9</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">size_t</span> <span class="tk-fn">strlen</span> (<span class="tk-kw">const</span> <span class="tk-ty">char</span> * <span class="tk-va">s</span>)</code><div class="fn-desc">Długość tekstu w bajtach; <code><span class="tk-pp">#include &lt;string.h&gt;</span></code></div></div><span class="fn-zad">zad. 9</span></div></div></div>
 <h4>Materiały dodatkowe</h4><ul class="plain"><li><a href="https://www.st.com/resource/en/user_manual/DM00610707.pdf" target="_blank" rel="noopener">Description of STM32G4 HAL and low-layer drivers – User manual (UM2570)</a></li><li><a href="https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo64-boards-mb1367-stmicroelectronics.pdf" target="_blank" rel="noopener">STM32G4 Nucleo-64 boards (MB1367) – User manual (UM2505)</a></li></ul>
-<div class="callout end-note"><strong>Koniec zajęć</strong><ol><li>Wpisz kod i odpowiedzi pod zadaniami, wygeneruj sprawozdanie (przycisk na dole strony) i prześlij PDF na <a href="https://sprawozdania.kia.prz.edu.pl" target="_blank" rel="noopener">sprawozdania.kia.prz.edu.pl</a>.</li><li>Odpowiedzi są zapisane tylko w tej przeglądarce – zachowaj PDF albo plik JSON.</li></ol></div>
+<div class="callout end-note"><strong>Koniec zajęć</strong><ol><li>Wpisz kod i odpowiedzi pod zadaniami, wygeneruj sprawozdanie (<i>Sprawozdanie</i> w menu u góry strony) i prześlij PDF na <a href="https://sprawozdania.kia.prz.edu.pl" target="_blank" rel="noopener">sprawozdania.kia.prz.edu.pl</a>.</li><li>Odpowiedzi są zapisane tylko w tej przeglądarce – zachowaj PDF albo plik JSON.</li></ol></div>
 </div></div></section>
-<section id="l2">
+<section id="l2" class="view">
 <div class="lab" data-lab="2">
 <div class="lab-head" data-toggle><span class="lab-no">2/3</span><span class="lab-title"><span class="t">Zadania, priorytety i funkcje hook</span><small>Zadania FreeRTOS, osDelay a HAL_Delay, częstotliwość tików systemu, priorytety, funkcje hook i programowe PWM.</small></span><span class="lab-eng">FreeRTOS</span><span class="lab-prog" data-prog></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
 <div class="lab-body">
@@ -608,9 +630,9 @@ a,html[data-theme="dark"] a{color:var(--link)}
 </ol>
 <h4>Funkcje</h4><div class="cheat one"><div class="cbox"><h4>HAL</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_GPIO_WritePin</span> (<span class="tk-ty">GPIO_TypeDef</span> * <span class="tk-va">GPIOx</span>, <span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>, <span class="tk-ty">GPIO_PinState</span> <span class="tk-va">PinState</span>)</code><div class="fn-desc">Ustawia stan pinu, np. <code><span class="tk-fn">HAL_GPIO_WritePin</span>(<span class="tk-va">LD2_GPIO_Port</span>, <span class="tk-va">LD2_Pin</span>, <span class="tk-co">GPIO_PIN_SET</span>)</code> zapala LD2</div></div><span class="fn-zad">zad. 3, 4, 8</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_GPIO_TogglePin</span> (<span class="tk-ty">GPIO_TypeDef</span> * <span class="tk-va">GPIOx</span>, <span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>)</code><div class="fn-desc">Zmienia stan pinu na przeciwny</div></div><span class="fn-zad">zad. 6, 7</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_Delay</span> (<span class="tk-ty">uint32_t</span> <span class="tk-va">Delay</span>)</code><div class="fn-desc">Czeka podaną liczbę milisekund (licznik czasu HAL – TIM7, zad. 2)</div></div><span class="fn-zad">zad. 3–7</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">uint32_t</span> <span class="tk-fn">HAL_GetTick</span> (<span class="tk-ty">void</span>)</code><div class="fn-desc">Czas od uruchomienia programu w ms</div></div><span class="fn-zad">zad. 8</span></div></div><div class="cbox"><h4>FreeRTOS (CMSIS_V2)</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">osStatus_t</span> <span class="tk-fn">osDelay</span> (<span class="tk-ty">uint32_t</span> <span class="tk-va">ticks</span>)</code><div class="fn-desc">Opóźnia bieżące zadanie o podaną liczbę tików systemu; tik trwa 1 / <code>TICK_RATE_HZ</code> s</div></div><span class="fn-zad">zad. 3–8</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-fn">pdMS_TO_TICKS</span> (<span class="tk-va">xTimeInMs</span>)</code><div class="fn-desc">Przelicza milisekundy na tiki, np. <code><span class="tk-fn">osDelay</span>(<span class="tk-fn">pdMS_TO_TICKS</span>(<span class="tk-nu">1000</span>))</code> – 1 s przy każdym <code>TICK_RATE_HZ</code></div></div><span class="fn-zad">zad. 4–7</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">vApplicationIdleHook</span> (<span class="tk-ty">void</span>)</code><div class="fn-desc">Funkcja w <code>app_freertos.c</code> wywoływana przez system, gdy żadne zadanie nie jest gotowe do pracy</div></div><span class="fn-zad">zad. 6</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">vApplicationTickHook</span> (<span class="tk-ty">void</span>)</code><div class="fn-desc">Funkcja w <code>app_freertos.c</code> wywoływana przez system przy każdym tiku</div></div><span class="fn-zad">zad. 7</span></div></div><div class="cbox"><h4>Własne funkcje z instrukcji 1/3</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">UART_Send</span> (<span class="tk-kw">const</span> <span class="tk-ty">char</span> * <span class="tk-va">text</span>)</code><div class="fn-desc">Wysyła tekst przez LPUART1 na terminal (1/3 zad. 9); tekst przygotuj funkcją <code>snprintf</code></div></div><span class="fn-zad">zad. 8</span></div></div></div>
 <h4>Materiały dodatkowe</h4><ul class="plain"><li><a href="https://www.st.com/resource/en/user_manual/DM00610707.pdf" target="_blank" rel="noopener">Description of STM32G4 HAL and low-layer drivers – User manual (UM2570)</a></li><li><a href="https://freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/00-TaskHandle" target="_blank" rel="noopener">FreeRTOS – opis API</a></li><li><a href="https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo64-boards-mb1367-stmicroelectronics.pdf" target="_blank" rel="noopener">STM32G4 Nucleo-64 boards (MB1367) – User manual (UM2505)</a></li></ul>
-<div class="callout end-note"><strong>Koniec zajęć</strong><ol><li>Wpisz kod i odpowiedzi pod zadaniami, wygeneruj sprawozdanie (przycisk na dole strony) i prześlij PDF na <a href="https://sprawozdania.kia.prz.edu.pl" target="_blank" rel="noopener">sprawozdania.kia.prz.edu.pl</a>.</li><li>Odpowiedzi są zapisane tylko w tej przeglądarce – zachowaj PDF albo plik JSON.</li></ol></div>
+<div class="callout end-note"><strong>Koniec zajęć</strong><ol><li>Wpisz kod i odpowiedzi pod zadaniami, wygeneruj sprawozdanie (<i>Sprawozdanie</i> w menu u góry strony) i prześlij PDF na <a href="https://sprawozdania.kia.prz.edu.pl" target="_blank" rel="noopener">sprawozdania.kia.prz.edu.pl</a>.</li><li>Odpowiedzi są zapisane tylko w tej przeglądarce – zachowaj PDF albo plik JSON.</li></ol></div>
 </div></div></section>
-<section id="l3">
+<section id="l3" class="view">
 <div class="lab" data-lab="3">
 <div class="lab-head" data-toggle><span class="lab-no">3/3</span><span class="lab-title"><span class="t">Semafory, mutexy i stacja pomiarowa</span><small>Synchronizacja przerwania z zadaniem, ochrona wspólnego zasobu, priorytety, producent i konsument, a na koniec program łączący zadania, semafory i mutexy.</small></span><span class="lab-eng">FreeRTOS</span><span class="lab-prog" data-prog></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>
 <div class="lab-body">
@@ -632,12 +654,13 @@ a,html[data-theme="dark"] a{color:var(--link)}
 </ol>
 <h4>Funkcje</h4><div class="cheat one"><div class="cbox"><h4>HAL</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_GPIO_WritePin</span> (<span class="tk-ty">GPIO_TypeDef</span> * <span class="tk-va">GPIOx</span>, <span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>, <span class="tk-ty">GPIO_PinState</span> <span class="tk-va">PinState</span>)</code><div class="fn-desc">Ustawia stan pinu, np. <code><span class="tk-fn">HAL_GPIO_WritePin</span>(<span class="tk-va">LD2_GPIO_Port</span>, <span class="tk-va">LD2_Pin</span>, <span class="tk-co">GPIO_PIN_SET</span>)</code> zapala LD2</div></div><span class="fn-zad">zad. 1, 3, 4, 5</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">HAL_GPIO_EXTI_Callback</span> (<span class="tk-ty">uint16_t</span> <span class="tk-va">GPIO_Pin</span>)</code><div class="fn-desc">Funkcję tę piszesz sam – HAL wywołuje ją w przerwaniu od pinu EXTI; dla przycisku B1 <code><span class="tk-va">GPIO_Pin</span> == <span class="tk-va">B1_Pin</span></code></div></div><span class="fn-zad">zad. 1, 4, 5</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">uint32_t</span> <span class="tk-fn">HAL_GetTick</span> (<span class="tk-ty">void</span>)</code><div class="fn-desc">Czas od uruchomienia programu w ms</div></div><span class="fn-zad">zad. 5</span></div></div><div class="cbox"><h4>FreeRTOS (CMSIS_V2)</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">osStatus_t</span> <span class="tk-fn">osDelay</span> (<span class="tk-ty">uint32_t</span> <span class="tk-va">ticks</span>)</code><div class="fn-desc">Opóźnia bieżące zadanie; przy <code>TICK_RATE_HZ</code> = 1000 argument jest w ms</div></div><span class="fn-zad">zad. 1–5</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">osStatus_t</span> <span class="tk-fn">osSemaphoreAcquire</span> (<span class="tk-ty">osSemaphoreId_t</span> <span class="tk-va">semaphore_id</span>, <span class="tk-ty">uint32_t</span> <span class="tk-va">timeout</span>)</code><div class="fn-desc">Pobiera semafor (zmniejsza wartość o 1); <code>timeout</code>: <code>osWaitForever</code> – czeka do skutku, <code><span class="tk-nu">0</span></code> – nie czeka; zwraca <code>osOK</code>, gdy pobrano; uchwyt z STM32CubeMX, np. <code>semB1Handle</code></div></div><span class="fn-zad">zad. 1, 4, 5</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">osStatus_t</span> <span class="tk-fn">osSemaphoreRelease</span> (<span class="tk-ty">osSemaphoreId_t</span> <span class="tk-va">semaphore_id</span>)</code><div class="fn-desc">Zwalnia semafor (zwiększa wartość o 1); można ją wywołać w przerwaniu; zwraca <code>osErrorResource</code>, gdy semafor ma już największą wartość</div></div><span class="fn-zad">zad. 1, 4, 5</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">osStatus_t</span> <span class="tk-fn">osMutexAcquire</span> (<span class="tk-ty">osMutexId_t</span> <span class="tk-va">mutex_id</span>, <span class="tk-ty">uint32_t</span> <span class="tk-va">timeout</span>)</code><div class="fn-desc">Pobiera mutex; jeśli jest zajęty, czeka najwyżej <code>timeout</code>; uchwyt z STM32CubeMX, np. <code>uartMutexHandle</code></div></div><span class="fn-zad">zad. 2, 3, 5</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">osStatus_t</span> <span class="tk-fn">osMutexRelease</span> (<span class="tk-ty">osMutexId_t</span> <span class="tk-va">mutex_id</span>)</code><div class="fn-desc">Zwalnia mutex</div></div><span class="fn-zad">zad. 2, 3, 5</span></div></div><div class="cbox"><h4>Kod pomocniczy</h4><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">void</span> <span class="tk-fn">UART_Send</span> (<span class="tk-kw">const</span> <span class="tk-ty">char</span> * <span class="tk-va">text</span>)</code><div class="fn-desc">Wysyła tekst przez LPUART1 na terminal; tekst przygotuj funkcją <code>snprintf</code></div></div><span class="fn-zad">zad. 2–5</span></div><div class="fnrow"><div class="fn-main"><code class="fn-sig"><span class="tk-ty">int16_t</span> <span class="tk-fn">MCU_Temp</span> (<span class="tk-ty">void</span>)</code><div class="fn-desc">Temperatura mikrokontrolera w °C z wewnętrznego czujnika (ADC1)</div></div><span class="fn-zad">zad. 5</span></div></div></div>
 <h4>Materiały dodatkowe</h4><ul class="plain"><li><a href="https://www.st.com/resource/en/user_manual/DM00610707.pdf" target="_blank" rel="noopener">Description of STM32G4 HAL and low-layer drivers – User manual (UM2570)</a></li><li><a href="https://freertos.org/Documentation/02-Kernel/04-API-references/01-Task-creation/00-TaskHandle" target="_blank" rel="noopener">FreeRTOS – opis API</a></li><li><a href="https://www.st.com/resource/en/user_manual/um2505-stm32g4-nucleo64-boards-mb1367-stmicroelectronics.pdf" target="_blank" rel="noopener">STM32G4 Nucleo-64 boards (MB1367) – User manual (UM2505)</a></li></ul>
-<div class="callout end-note"><strong>Koniec zajęć</strong><ol><li>Wpisz kod i odpowiedzi pod zadaniami, wygeneruj sprawozdanie (przycisk na dole strony) i prześlij PDF na <a href="https://sprawozdania.kia.prz.edu.pl" target="_blank" rel="noopener">sprawozdania.kia.prz.edu.pl</a>.</li><li>Odpowiedzi są zapisane tylko w tej przeglądarce – zachowaj PDF albo plik JSON.</li></ol></div>
+<div class="callout end-note"><strong>Koniec zajęć</strong><ol><li>Wpisz kod i odpowiedzi pod zadaniami, wygeneruj sprawozdanie (<i>Sprawozdanie</i> w menu u góry strony) i prześlij PDF na <a href="https://sprawozdania.kia.prz.edu.pl" target="_blank" rel="noopener">sprawozdania.kia.prz.edu.pl</a>.</li><li>Odpowiedzi są zapisane tylko w tej przeglądarce – zachowaj PDF albo plik JSON.</li></ol></div>
 </div></div></section>
 
-    <section id="sprawozdanie">
+    <dialog id="sprawozdanie" class="dlg" aria-labelledby="dlg-title">
+      <button type="button" class="dlg-x" data-close aria-label="Zamknij">×</button>
       <h2 class="eyebrow">Praca studenta</h2>
-      <div class="sec-title">Sprawozdanie</div>
+      <div class="sec-title" id="dlg-title">Sprawozdanie</div>
       <p>Wpisz kod i odpowiedzi pod zadaniami (przycisk „+ odpowiedź”), uzupełnij dane poniżej i wygeneruj sprawozdanie. W oknie drukowania wybierz „Zapisz jako PDF”, a plik prześlij na <a href="https://sprawozdania.kia.prz.edu.pl" target="_blank" rel="noopener">sprawozdania.kia.prz.edu.pl</a>.</p>
       <div class="report-form">
         <div class="fields">
@@ -652,7 +675,7 @@ a,html[data-theme="dark"] a{color:var(--link)}
         </div>
         <p class="rhint">Odpowiedzi zapisują się automatycznie w tej przeglądarce (jeśli to możliwe). Zapis dotyczy tylko tej przeglądarki na tym komputerze – plik JSON pozwala zachować kopię.</p>
       </div>
-    </section>
+    </dialog>
   </main>
 </div>
 
@@ -683,7 +706,7 @@ a,html[data-theme="dark"] a{color:var(--link)}
 
   // ---- rozwijanie laboratoriów ----
   document.querySelectorAll('[data-toggle]').forEach(function (h) {
-    h.addEventListener('click', function () { h.closest('.lab').classList.toggle('open'); });
+    h.addEventListener('click', function () { if (!h.closest('section.view')) h.closest('.lab').classList.toggle('open'); });
   });
 
   // ---- kopiowanie / pobieranie ----
@@ -947,53 +970,62 @@ a,html[data-theme="dark"] a{color:var(--link)}
     applyState({ __meta: { name: nameEl.value, group: groupEl.value } });
   });
 
-  // ---- menu boczne: przejście do sekcji i aktywna pozycja ----
+  // ---- widoki: jedna sekcja na raz, wybierana w menu nagłówka ----
   var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
-  var map = {};
-  var ids = [];
-  links.forEach(function (a) {
-    var id = a.getAttribute('href').slice(1);
-    if (document.getElementById(id)) { map[id] = a; ids.push(id); }
-  });
-  function setActive(id) {
-    links.forEach(function (l) { l.classList.toggle('active', l === map[id]); });
+  var views = Array.prototype.slice.call(document.querySelectorAll('main > section.view'));
+  var dlg = document.getElementById('sprawozdanie');
+  var order = links.map(function (a) { return a.getAttribute('href').slice(1); })
+    .filter(function (id) { var e = document.getElementById(id); return e && e.classList.contains('view'); });
+  var current = 'start';
+  function label(id) {
+    var a = links.filter(function (l) { return l.getAttribute('href') === '#' + id; })[0];
+    if (!a) return id;
+    var n = a.querySelector('.num'), t = a.querySelector('.ntit');
+    return n && t ? n.textContent + ' · ' + t.textContent : a.textContent.trim();
   }
-  function openLab(id) {
-    var sec = document.getElementById(id);
-    var lab = sec && sec.querySelector('.lab');
+  // przejście do poprzedniej / następnej sekcji na dole każdego widoku
+  views.forEach(function (v) {
+    var k = order.indexOf(v.id);
+    if (k < 0) return;
+    var nav = document.createElement('nav');
+    nav.className = 'pager';
+    nav.innerHTML = (k > 0 ? '<a class="prev" href="#' + order[k - 1] + '"><small>Poprzednia</small>' + label(order[k - 1]) + '</a>' : '<span></span>') +
+                    (k < order.length - 1 ? '<a class="next" href="#' + order[k + 1] + '"><small>Następna</small>' + label(order[k + 1]) + '</a>' : '<span></span>');
+    v.appendChild(nav);
+  });
+  function show(id) {
+    var v = document.getElementById(id);
+    if (!v || !v.classList.contains('view')) return false;
+    views.forEach(function (s) { s.hidden = (s !== v); });
+    var lab = v.querySelector('.lab');
     if (lab) lab.classList.add('open');
+    links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + id); });
+    current = id;
+    return true;
   }
-  var lockUntil = 0;
-  links.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href').slice(1);
-      var sec = document.getElementById(id);
-      if (!sec) return;
-      e.preventDefault();
-      openLab(id);
-      setActive(id);
-      lockUntil = Date.now() + 1200;
-      sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      try { history.replaceState(null, '', '#' + id); } catch (err) { /* plik lokalny */ }
-    });
+  function openReport() { if (dlg && !dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } }
+  function route() {
+    var h = decodeURIComponent(location.hash.slice(1)) || 'start';
+    if (h === 'sprawozdanie') {
+      openReport();
+      try { history.replaceState(null, '', '#' + current); } catch (e) { /* plik lokalny */ }
+      return;
+    }
+    var el = document.getElementById(h);
+    var v = el && (el.classList.contains('view') ? el : el.closest('section.view'));
+    if (!v) { show('start'); window.scrollTo(0, 0); return; }
+    show(v.id);
+    if (el === v) window.scrollTo(0, 0); else el.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  // sprawozdanie w okienku
+  document.querySelectorAll('a[href="#sprawozdanie"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openReport(); });
   });
-  function onScroll() {
-    if (Date.now() < lockUntil) return;
-    var cur = ids[0];
-    ids.forEach(function (id) {
-      if (document.getElementById(id).getBoundingClientRect().top <= 120) cur = id;
-    });
-    setActive(cur);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  if (location.hash && map[location.hash.slice(1)]) {
-    var hid = location.hash.slice(1);
-    openLab(hid);
-    setActive(hid);
-    lockUntil = Date.now() + 1200;
-    document.getElementById(hid).scrollIntoView({ block: 'start' });
-  } else {
-    onScroll();
+  if (dlg) {
+    dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   }
 })();
 
